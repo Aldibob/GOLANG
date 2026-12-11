@@ -14,8 +14,8 @@ func main() {
 	}
 
 	for _, shape := range shapes {
-		fmt.Printf("%T area: %.2f\n", shape, shape.Area())
-		fmt.Printf("%T perimeter: %.2f\n", shape, shape.Perimeter())
+		fmt.Printf("Rectangle area: %.2f perimeter: %.2f\n", shape.Area(), shape.Perimeter())
+
 	}
 
 }
