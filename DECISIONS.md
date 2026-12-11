@@ -1,0 +1,1 @@
+For Task 2 first i created Shape interface and implemented it in all of my structs by Duck typing

@@ -1,1 +1,1 @@
-AI usage status right now: NO
+I used AI quickly write Heron's formula and for debugging
