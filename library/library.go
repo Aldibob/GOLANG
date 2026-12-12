@@ -1,6 +1,9 @@
 package library
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 type Book struct {
 	ID         string
@@ -27,9 +30,9 @@ func (l *Library) AddBook(b Book) error {
 	return nil
 }
 
-func (l *Library) BorrowBook(b Book) error {
+func (l *Library) BorrowBook(id string) error {
 
-	book, exists := l.books[b.ID]
+	book, exists := l.books[id]
 	if !exists {
 		return errors.New("This book doesn't exist")
 	}
@@ -37,6 +40,37 @@ func (l *Library) BorrowBook(b Book) error {
 		return errors.New("This book is already borrowed")
 	}
 	book.IsBorrowed = true
-	l.books[b.ID] = book
+	l.books[id] = book
 	return nil
+}
+
+func (l *Library) ReturnBook(id string) error {
+	book, exists := l.books[id]
+	if !exists {
+		return errors.New("this book doesn't exist")
+	}
+	if !book.IsBorrowed {
+		return errors.New("this book is not borrowed")
+	}
+	book.IsBorrowed = false
+	l.books[id] = book
+	return nil
+}
+
+func (l *Library) ListAvailableBooks() {
+	if len(l.books) == 0 {
+		fmt.Println("List is empty")
+		return
+	}
+	hasAvailable := false
+	for _, b := range l.books {
+		if b.IsBorrowed {
+			continue
+		}
+		fmt.Println("Title: ", b.Title, "Author: ", b.Author)
+		hasAvailable = true
+	}
+	if !hasAvailable {
+		fmt.Println("no available books right now")
+	}
 }
