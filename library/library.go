@@ -24,53 +24,50 @@ func newLibrary() *Library {
 
 func (l *Library) AddBook(b Book) error {
 	if _, exists := l.books[b.ID]; exists {
-		return errors.New("Book with this ID already exists")
+		return errors.New("Book with this id already exists")
 	}
 	l.books[b.ID] = b
 	return nil
 }
 
-func (l *Library) BorrowBook(id string) error {
-
-	book, exists := l.books[id]
-	if !exists {
-		return errors.New("This book doesn't exist")
+func (l *Library) BorrowBook(b Book) error {
+	if _, exists := l.books[b.ID]; !exists {
+		return errors.New("Book doesn't exist")
 	}
-	if book.IsBorrowed {
-		return errors.New("This book is already borrowed")
+	if _, borrowed := l.books[b.ID]; borrowed {
+		return errors.New("Book is already booked")
 	}
-	book.IsBorrowed = true
-	l.books[id] = book
+	b.IsBorrowed = true
+	l.books[b.ID] = b
 	return nil
 }
 
-func (l *Library) ReturnBook(id string) error {
-	book, exists := l.books[id]
-	if !exists {
-		return errors.New("this book doesn't exist")
+func (l *Library) ReturnBook(b Book) error {
+	if _, borrowed := l.books[b.ID]; !borrowed {
+		return errors.New("Book is not borrowed")
 	}
-	if !book.IsBorrowed {
-		return errors.New("this book is not borrowed")
+	if _, exists := l.books[b.ID]; !exists {
+		return errors.New("This book doesn't exists")
 	}
-	book.IsBorrowed = false
-	l.books[id] = book
+
+	b.IsBorrowed = false
+	l.books[b.ID] = b
 	return nil
 }
 
-func (l *Library) ListAvailableBooks() {
+func (l *Library) ListAvaiableBooks() {
 	if len(l.books) == 0 {
-		fmt.Println("List is empty")
-		return
+		fmt.Println("Library is empty")
 	}
-	hasAvailable := false
+	hasAvaiable := false
 	for _, b := range l.books {
 		if b.IsBorrowed {
 			continue
 		}
-		fmt.Println("Title: ", b.Title, "Author: ", b.Author)
-		hasAvailable = true
+		fmt.Printf("ID: %s | Title: %s | Author: %s\n", b.ID, b.Title, b.Author)
+		hasAvaiable = true
 	}
-	if !hasAvailable {
-		fmt.Println("no available books right now")
+	if !hasAvaiable {
+		fmt.Println("No available books right now")
 	}
 }
