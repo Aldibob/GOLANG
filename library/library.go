@@ -16,7 +16,7 @@ type Library struct {
 	books (map[string]Book)
 }
 
-func newLibrary() *Library {
+func NewLibrary() *Library {
 	return &Library{
 		books: make(map[string]Book),
 	}
@@ -30,32 +30,34 @@ func (l *Library) AddBook(b Book) error {
 	return nil
 }
 
-func (l *Library) BorrowBook(b Book) error {
-	if _, exists := l.books[b.ID]; !exists {
-		return errors.New("Book doesn't exist")
+func (l *Library) BorrowBook(id string) error {
+	book, exists := l.books[id]
+	if !exists {
+		return errors.New("This book doesn't exist")
 	}
-	if _, borrowed := l.books[b.ID]; borrowed {
-		return errors.New("Book is already booked")
+	if book.IsBorrowed {
+		return errors.New("This book is borrowed")
 	}
-	b.IsBorrowed = true
-	l.books[b.ID] = b
+	book.IsBorrowed = true
+	l.books[id] = book
 	return nil
 }
 
-func (l *Library) ReturnBook(b Book) error {
-	if _, borrowed := l.books[b.ID]; !borrowed {
-		return errors.New("Book is not borrowed")
+func (l *Library) ReturnBook(id string) error {
+	book, exists := l.books[id]
+	if !exists {
+		return errors.New("This book doesn't exist")
 	}
-	if _, exists := l.books[b.ID]; !exists {
-		return errors.New("This book doesn't exists")
+	if !book.IsBorrowed {
+		return errors.New("This book not borrowed")
 	}
 
-	b.IsBorrowed = false
-	l.books[b.ID] = b
+	book.IsBorrowed = false
+	l.books[id] = book
 	return nil
 }
 
-func (l *Library) ListAvaiableBooks() {
+func (l *Library) ListAvailableBooks() {
 	if len(l.books) == 0 {
 		fmt.Println("Library is empty")
 	}
