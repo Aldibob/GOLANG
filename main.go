@@ -3,7 +3,7 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"github/Aldi/GOLANG/company"
+	bank "github/Aldi/GOLANG/bank"
 	library "github/Aldi/GOLANG/library"
 	shape "github/Aldi/GOLANG/shapes"
 	"strings"
@@ -48,7 +48,7 @@ func main() {
 
 	}
 
-	com := company.NewCompany()
+	/*com := company.NewCompany()
 	partTimeEmp := company.PartTimeEmployee{
 		ID:          1,
 		Name:        "John",
@@ -68,7 +68,18 @@ func main() {
 		fmt.Println("Error: ", err)
 	}
 
-	com.ListEmployees()
+	com.ListEmployees()*/
+
+	bankAcc := bank.BankAccount{
+		AccountNumber: "1",
+		HolderName:    "Shepard",
+		Balance:       1200.5,
+	}
+	if err := bankAcc.Deposit(1200.5); err != nil {
+		fmt.Println("Error: ", err)
+	}
+
+	fmt.Println("Balance:", bankAcc.GetBalance())
 
 	/*lib := library.NewLibrary()
 	scanner := bufio.NewScanner(os.Stdin)
