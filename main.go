@@ -3,9 +3,9 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"github/Aldi/GOLANG/company"
 	library "github/Aldi/GOLANG/library"
 	shape "github/Aldi/GOLANG/shapes"
-	"os"
 	"strings"
 )
 
@@ -48,7 +48,29 @@ func main() {
 
 	}
 
-	lib := library.NewLibrary()
+	com := company.NewCompany()
+	partTimeEmp := company.PartTimeEmployee{
+		ID:          1,
+		Name:        "John",
+		HourlyRate:  10.5,
+		HoursWorked: 12,
+	}
+	if err := com.AddEmployee(1, partTimeEmp); err != nil {
+		fmt.Println("Error: ", err)
+	}
+
+	fullTimeEmp := company.FullTimeEmployee{
+		ID:            2,
+		Name:          "Silver",
+		MonthlySalary: 12000,
+	}
+	if err := com.AddEmployee(2, fullTimeEmp); err != nil {
+		fmt.Println("Error: ", err)
+	}
+
+	com.ListEmployees()
+
+	/*lib := library.NewLibrary()
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Println("1. Add  2. Borrow  3.Return  4.List available  0. Exit")
@@ -88,6 +110,6 @@ func main() {
 		default:
 			fmt.Println("Unknown command, choose from 0 to 4")
 		}
-	}
+	}*/
 
 }
