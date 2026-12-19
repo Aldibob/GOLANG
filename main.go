@@ -6,6 +6,8 @@ import (
 	bank "github/Aldi/GOLANG/bank"
 	library "github/Aldi/GOLANG/library"
 	shape "github/Aldi/GOLANG/shapes"
+	"os"
+	"strconv"
 	"strings"
 )
 
@@ -75,12 +77,55 @@ func main() {
 		HolderName:    "Shepard",
 		Balance:       1200.5,
 	}
-	if err := bankAcc.Deposit(1200.5); err != nil {
-		fmt.Println("Error: ", err)
+
+	scanner := bufio.NewScanner(os.Stdin)
+	for {
+		fmt.Println("1. Deposit  2. Withdraw  3. Balance  4. Transaction history  0. Exit")
+		if !scanner.Scan() {
+			if err := scanner.Err(); err != nil {
+				fmt.Println("Error reading input:", err)
+			}
+			break
+		}
+		choice := strings.TrimSpace(scanner.Text())
+		switch choice {
+		case "1":
+			fmt.Print("Deposit: ")
+			scanner.Scan()
+			deposit := strings.TrimSpace(scanner.Text())
+			num, err := strconv.ParseFloat(deposit, 64)
+			if err != nil {
+				fmt.Println("Error during conversion:", err)
+				continue
+			}
+			if err := bankAcc.Deposit(num); err != nil {
+				fmt.Println("Error:", err)
+			}
+			fmt.Println("Depostit successful")
+		case "2":
+			fmt.Print("Withdraw: ")
+			scanner.Scan()
+			withdraw := strings.TrimSpace(scanner.Text())
+			num, err := strconv.ParseFloat(withdraw, 64)
+			if err != nil {
+				fmt.Println("Error during conversion:", err)
+				continue
+			}
+			if err := bankAcc.Withdraw(num); err != nil {
+				fmt.Println("Error:", err)
+			}
+			fmt.Printf("New balance: %.2f\n", bankAcc.GetBalance())
+		case "3":
+			fmt.Printf("Balance: %.2f\n", bankAcc.GetBalance())
+		case "4":
+			fmt.Println("Transactions:", bankAcc.Transactions)
+		case "0":
+			return
+
+		default:
+			fmt.Println("Unknown command, choose from 0 to 4")
+		}
 	}
-
-	fmt.Println("Balance:", bankAcc.GetBalance())
-
 	/*lib := library.NewLibrary()
 	scanner := bufio.NewScanner(os.Stdin)
 	for {

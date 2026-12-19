@@ -17,7 +17,7 @@ func (b *BankAccount) Deposit(amount float64) error {
 		return errors.New("the amount must be greater than 0")
 	}
 	b.Balance += amount
-	b.Transactions = append(b.Transactions, fmt.Sprintf("Deposit: %.2f", amount))
+	b.Transactions = append(b.Transactions, fmt.Sprintf("Deposit: %.2f,", amount))
 	return nil
 }
 
@@ -26,7 +26,7 @@ func (b *BankAccount) Withdraw(amount float64) error {
 		return errors.New("the amount must be greater than 0 and not more than the balance")
 	}
 	b.Balance -= amount
-	b.Transactions = append(b.Transactions, fmt.Sprintf("Withdraw: %.2f", amount))
+	b.Transactions = append(b.Transactions, fmt.Sprintf("Withdraw: %.2f,", amount))
 	return nil
 }
 
